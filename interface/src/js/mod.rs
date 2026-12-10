@@ -30,7 +30,11 @@ pub fn run_tests(function: &str, codec: &str, codec_tests: &str) -> Result<()> {
 
         for (const test of tests) {{
             const out = {}(test.input);
-            if (JSON.stringify(out) !== JSON.stringify(test.expected)) {{
+            const sortKeys = (_, value) =>
+                value !== null && typeof value === "object" && !Array.isArray(value)
+                    ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]))
+                    : value;
+            if (JSON.stringify(out, sortKeys) !== JSON.stringify(test.expected, sortKeys)) {{
                 throw new Error("Test '"+ test.name +"' failed - Expected: " + JSON.stringify(test.expected) + " Got: " + JSON.stringify(out));
             }}
         }}
