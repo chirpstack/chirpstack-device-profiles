@@ -1,0 +1,28 @@
+{
+  "name": "chirpstack-device-profiles",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "gen_supported_devices": "tsx scripts/gen_supported_devices.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.9.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "fs": "0.0.1-security",
+    "markdown-table": "^3.1.0",
+    "toml": "^5.0.1",
+    "tsx": "^4.23.16"
+  }
+}
