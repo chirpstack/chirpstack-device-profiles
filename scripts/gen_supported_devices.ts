@@ -147,13 +147,13 @@ function renderMarkdown(data: LoRaWANDeviceData[]): string {
     if (test_data.decode_tests.total === 0) decode_symbol = ":x:";
     else if (test_data.decode_tests.passing === test_data.decode_tests.total)
       decode_symbol = ":white_check_mark:";
-    else decode_symbol == ":warning:";
+    else decode_symbol = ":warning:";
 
     let encode_symbol;
     if (test_data.encode_tests.total == 0) encode_symbol = ":x:";
     else if (test_data.encode_tests.passing === test_data.encode_tests.total)
       encode_symbol = ":white_check_mark:";
-    else encode_symbol == ":warning:";
+    else encode_symbol = ":warning:";
     return `Decode: ${decode_symbol} ${test_data.decode_tests.passing}/${test_data.decode_tests.total}, Encode: ${encode_symbol} ${test_data.encode_tests.passing}/${test_data.encode_tests.total}`;
   }
 }
