@@ -69,12 +69,20 @@ async function runTestsForCodec(path: string): Promise<{
     let output = mod.decodeUplink(test.input);
     if (deepEqual(output, test.expected)) {
       decode_tests_result.passing++;
+    } else {
+      console.log(
+        `Decode test for ${path} failed.\nGot\n${JSON.stringify(output)}\n\nExpected:\n${JSON.stringify(test.expected)}`,
+      );
     }
   }
   for (const test of encode_tests) {
     let output = mod.encodeDownlink(test.input);
     if (deepEqual(output, test.expected)) {
       encode_tests_result.passing++;
+    } else {
+      console.log(
+        `Encode test for ${path} failed.\nGot\n${JSON.stringify(output)}\n\nExpected:\n${JSON.stringify(test.expected)}`,
+      );
     }
   }
   result.decode_tests = decode_tests_result;
