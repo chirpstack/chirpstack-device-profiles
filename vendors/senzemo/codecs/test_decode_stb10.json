@@ -54,7 +54,7 @@
         15,
         0,
         0,
-        21,
+        133,
         3,
         6,
         10,
@@ -94,6 +94,107 @@
       "errors": [
         "Unsupported FPort or packet length"
       ]
+    }
+  },
+  {
+    "name": "Real device uplink (config packet, ADR on)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        0,
+        128,
+        4,
+        11,
+        10,
+        20
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 0,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 11,
+        "HW": 1,
+        "FW": 2
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet, ADR off, DR5)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        16,
+        15,
+        0,
+        0,
+        5,
+        4,
+        11,
+        10,
+        10
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 16,
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 0,
+        "DataRate": 5,
+        "ADRon": false,
+        "FamilyId": 4,
+        "ProductId": 11,
+        "HW": 1,
+        "FW": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (firmware 2.0, retransmitted record)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        9,
+        87,
+        9,
+        88,
+        247,
+        0,
+        0,
+        6,
+        9,
+        85,
+        9,
+        84,
+        245
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "Temp_buf": 23.91,
+        "Temp_inn": 23.92,
+        "Bat": 1769,
+        "Fcnt_ret": 6,
+        "Temp_buf_ret": 23.89,
+        "Temp_inn_ret": 23.88,
+        "Bat_ret": 1761
+      },
+      "warnings": [],
+      "errors": []
     }
   }
 ]

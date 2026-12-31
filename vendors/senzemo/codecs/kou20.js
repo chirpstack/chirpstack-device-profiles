@@ -124,10 +124,23 @@ decodeUplink = function (input)
     errors: ["Unsupported FPort or packet length"]
   };
 
+  // The decoder expects a trailing 0xFF after the 9 config bytes, which not every
+  // firmware sends. The byte carries no data, so accept both lengths.
+  if ((input.fPort === 3) && (input.bytes.length === 9))
+  {
+    input = { fPort: input.fPort, bytes: Array.prototype.slice.call(input.bytes).concat([0xFF]) };
+  }
+
   var result = senstickDecode(input);
 
   if (result && result.data)
   {
+    // The temperature is an int16, but the decoder reads it as unsigned.
+    if (result.data.Temperature > 327.67)
+    {
+      result.data.Temperature = (Math.round(result.data.Temperature * 100) - 65536) / 100;
+    }
+
     return result;
   }
 

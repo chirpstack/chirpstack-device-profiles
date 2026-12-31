@@ -92,5 +92,58 @@
         "Unsupported FPort or packet length"
       ]
     }
+  },
+  {
+    "name": "Real device uplink (config packet, fPort 3, 9 bytes without trailing byte)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        3,
+        40,
+        10
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 3,
+        "HW": 4,
+        "FW": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with negative temperature",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        255,
+        216,
+        14,
+        61
+      ]
+    },
+    "expected": {
+      "data": {
+        "Temperature": -0.4,
+        "Battery": 3645
+      },
+      "warnings": [],
+      "errors": []
+    }
   }
 ]

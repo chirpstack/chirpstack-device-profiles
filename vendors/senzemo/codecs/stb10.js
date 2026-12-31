@@ -194,6 +194,12 @@ decodeUplink = function (input)
 
   if (result && result.data)
   {
+    // The ADR flag of the config packet is bit 7, but the decoder tests bit 4.
+    if (input.fPort === 3)
+    {
+      result.data.ADRon = Boolean(input.bytes[4] & 0x80);
+    }
+
     return result;
   }
 

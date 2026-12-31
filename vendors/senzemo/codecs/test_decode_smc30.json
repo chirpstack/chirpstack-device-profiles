@@ -104,5 +104,38 @@
         "Unsupported FPort or packet length"
       ]
     }
+  },
+  {
+    "name": "Real device uplink (config packet, fPort 3, 10 bytes with trailing 0xFF)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        12,
+        24,
+        128,
+        1,
+        2,
+        30,
+        27,
+        255
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MovementThreshold": 12,
+        "PacketConfirm": 24,
+        "DataRate": 128,
+        "FamilyId": 1,
+        "ProductId": 2,
+        "HW": 3,
+        "FW": 2.7
+      },
+      "warnings": [],
+      "errors": []
+    }
   }
 ]

@@ -94,9 +94,10 @@ function senstickAccepts(input)
     return input.bytes.length === 8;
   }
 
+  // 9 config bytes; released firmware appends a trailing 0xFF.
   if (input.fPort === 3)
   {
-    return input.bytes.length === 9;
+    return (input.bytes.length === 9) || (input.bytes.length === 10);
   }
 
   return false;
