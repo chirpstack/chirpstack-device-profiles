@@ -1,0 +1,28 @@
+[device]
+id = "475b9d20-c970-4915-9201-564d293b0eb7"
+name = "SPU30B - Senspuck Pure"
+description = "Indoor air quality sensor measuring CO2, VOC index, temperature, relative humidity and air pressure, plus formaldehyde (HCHO, in ppb) from firmware 2.0. Select the firmware version that matches the device: the payloads differ."
+
+[[device.firmware]]
+version = "1.2"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "spu30.js"
+
+[[device.firmware]]
+version = "2.0"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "spu30b.js"
+
+[device.metadata]
+product_url = "https://senzemo.com/products/indoor-air-quality-sensor/"
+documentation_url = "https://senzemo.com/documents/"

@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Real device uplink (data packet, 10 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        0,
+        13,
+        0,
+        13,
+        0,
+        0,
+        0,
+        13,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "RainIntervalPulses": 13,
+        "RainEventPulses": 13,
+        "RainTotalPulses": 13,
+        "RainIntervalMm": 2.6,
+        "RainEventMm": 2.6,
+        "RainTotalMm": 2.6,
+        "BatteryLevel": 1799
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        5,
+        20,
+        10
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 5,
+        "HW": 2,
+        "FW": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (debug firmware with retransmitted record, 22 bytes)",
+    "input": {
+      "fPort": 4,
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        197,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        203
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "RainIntervalPulses": 0,
+        "RainEventPulses": 0,
+        "RainTotalPulses": 0,
+        "RainIntervalMm": 0,
+        "RainEventMm": 0,
+        "RainTotalMm": 0,
+        "BatteryLevel": 1477,
+        "Logging": {
+          "FCnt": 2,
+          "Status": 0,
+          "RainIntervalPulses": 0,
+          "RainTotalPulses": 0,
+          "RainIntervalMm": 0,
+          "RainTotalMm": 0,
+          "BatteryLevel": 1483
+        }
+      },
+      "warnings": [
+        "RTT FIRMWARE"
+      ],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with status (11 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        1,
+        0,
+        3,
+        0,
+        25,
+        0,
+        0,
+        3,
+        232,
+        5,
+        210
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1,
+        "RainIntervalPulses": 3,
+        "RainEventPulses": 25,
+        "RainTotalPulses": 1000,
+        "RainIntervalMm": 0.6,
+        "RainEventMm": 5,
+        "RainTotalMm": 200,
+        "BatteryLevel": 1490
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (alarm packet)",
+    "input": {
+      "fPort": 1,
+      "bytes": [
+        1
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Hardware 1.0 data packet (8 bytes) is rejected",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        64,
+        229
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Invalid data payload length: 8 bytes"
+      ]
+    }
+  }
+]

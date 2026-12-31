@@ -1,0 +1,18 @@
+[device]
+id = "ebb48794-66a9-4b30-a4ad-8aae2aee6bfa"
+name = "STP40 - Senstick Temperature Probe"
+description = "Industrial temperature probe for soil, mulch, water and rail-track monitoring, reporting probe temperature and battery voltage. This entry covers hardware revision 4.0."
+
+[[device.firmware]]
+version = "1.0"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "stp40.js"
+
+[device.metadata]
+product_url = "https://senzemo.com/products/temperature-probe-sensor/"
+documentation_url = "https://senzemo.com/documents/"

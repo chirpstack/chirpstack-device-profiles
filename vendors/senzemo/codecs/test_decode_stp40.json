@@ -1,0 +1,131 @@
+[
+  {
+    "name": "Real device uplink (data packet, 4 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        6,
+        145,
+        13,
+        219
+      ]
+    },
+    "expected": {
+      "data": {
+        "Temperature": 16.81,
+        "Battery": 3547
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (data packet with status, 5 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        2,
+        6,
+        107,
+        13,
+        222
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 2,
+        "Temperature": 16.43,
+        "Battery": 3550
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        12,
+        24,
+        128,
+        4,
+        3,
+        40,
+        10
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MoveThr": 12,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 3,
+        "HW": 4,
+        "FW": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (alarm packet)",
+    "input": {
+      "fPort": 1,
+      "bytes": [
+        1
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with negative temperature",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        253,
+        243,
+        13,
+        219
+      ]
+    },
+    "expected": {
+      "data": {
+        "Temperature": -5.25,
+        "Battery": 3547
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Shall not pass - unsupported fPort is rejected",
+    "input": {
+      "fPort": 99,
+      "bytes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  }
+]

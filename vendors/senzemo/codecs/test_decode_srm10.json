@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Real device uplink (data packet, 8 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        64,
+        229
+      ]
+    },
+    "expected": {
+      "data": {
+        "CurrentRain": 0,
+        "CurrentRainTotal": 0,
+        "TotalRain": 780.8,
+        "BatteryLevel": 1698
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet with trailing 0xFF, 10 bytes)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        6,
+        20,
+        0,
+        128,
+        4,
+        5,
+        40,
+        12,
+        255
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 6,
+        "MovementThreshold": 20,
+        "PacketConfirm": 0,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 5,
+        "HW": 4,
+        "FW": 1.2
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Config packet (9 bytes)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        5,
+        10,
+        14
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MovementThreshold": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 5,
+        "HW": 1,
+        "FW": 1.4
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with status (9 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        1,
+        3,
+        0,
+        25,
+        0,
+        0,
+        3,
+        232,
+        255
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1,
+        "CurrentRain": 0.6,
+        "CurrentRainTotal": 5,
+        "TotalRain": 200,
+        "BatteryLevel": 1800
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Alarm packet",
+    "input": {
+      "fPort": 1,
+      "bytes": [
+        1
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Hardware 2.0 data packet (10 bytes) is rejected",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        0,
+        13,
+        0,
+        13,
+        0,
+        0,
+        0,
+        13,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  },
+  {
+    "name": "Shall not pass - unsupported fPort is rejected",
+    "input": {
+      "fPort": 99,
+      "bytes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  }
+]

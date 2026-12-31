@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Test encode empty (downlink encoding is not implemented)",
+    "input": {
+      "data": {}
+    },
+    "expected": {
+      "bytes": [],
+      "warnings": [],
+      "errors": []
+    }
+  }
+]
