@@ -14,7 +14,9 @@
       "data": {
         "Status": 0,
         "BatteryVoltage": 3506,
-        "SensorVoltage": 79
+        "SensorVoltage": 79,
+        "SoilMoisture": 1,
+        "VWC": 0
       },
       "warnings": [],
       "errors": []
@@ -68,7 +70,32 @@
       "data": {
         "Status": 0,
         "BatteryVoltage": 3600,
-        "SensorVoltage": 98
+        "SensorVoltage": 98,
+        "SoilMoisture": 2,
+        "VWC": 0
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet, saturated probe",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        11,
+        56,
+        13,
+        178
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "BatteryVoltage": 3506,
+        "SensorVoltage": 2872,
+        "SoilMoisture": 100,
+        "VWC": 45
       },
       "warnings": [],
       "errors": []
@@ -90,7 +117,9 @@
       "data": {
         "Status": 1,
         "BatteryVoltage": 3613,
-        "SensorVoltage": 1723
+        "SensorVoltage": 1723,
+        "SoilMoisture": 59,
+        "VWC": 18
       },
       "warnings": [],
       "errors": []

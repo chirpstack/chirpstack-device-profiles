@@ -25,12 +25,15 @@ function decodeUplink(input)
   if (((port === 2) || (port === 4)) && ((bytes.length === 4) || (bytes.length === 5)))
   {
     var offset = bytes.length - 4;
+    var SensorVoltage = uint16(bytes, offset);
 
     return {
       data: {
         Status: offset ? bytes[0] : 0,
         BatteryVoltage: uint16(bytes, offset + 2),
-        SensorVoltage: uint16(bytes, offset)
+        SensorVoltage: SensorVoltage,
+        SoilMoisture: voltageToMoisture(SensorVoltage),
+        VWC: voltageToVWC(SensorVoltage)
       },
       warnings: [],
       errors: []
@@ -68,6 +71,31 @@ function decodeUplink(input)
 function uint16(bytes, i)
 {
   return (bytes[i] << 8) | bytes[i + 1];
+}
+
+// Same conversion as hardware 4.0 (ssm40.js).
+function voltageToMoisture (mV)
+{
+  var Vmax = 2876; // Max mV @ 100% = 2871-2882 mV
+  var Vmin = 44; // Min mV @ 0% = 44 mV
+
+  var SM = Math.round((mV - Vmin) * 100 / (Vmax - Vmin));
+
+  if (SM > 100) SM = 100;
+  else if (SM < 0) SM = 0;
+
+  return (SM);
+}
+
+function voltageToVWC (mV)
+{
+  var Voltage = mV / 1000;
+  var VWC_value = (2.8432 * Voltage * Voltage * Voltage) - (9.1993 * Voltage * Voltage) + (20.2553 * Voltage) - 4.1882;
+  VWC_value = Math.round(VWC_value);
+
+  if (VWC_value < 0) VWC_value = 0;
+
+  return VWC_value;
 }
 
 // Downlink encoding is not implemented.

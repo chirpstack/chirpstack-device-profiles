@@ -1,7 +1,7 @@
 [device]
 id = "abb26ca5-19da-4a2c-802c-cfd6139393aa"
 name = "SSM40 HW 5.0 - Senstick Soil Moisture"
-description = "Soil moisture sensor reporting sensor voltage and battery voltage in mV. This entry covers hardware revision 5.0, which uses a different payload; hardware 4.0 is covered by the SSM40 entry."
+description = "Soil moisture sensor reporting soil moisture, volumetric water content, and sensor and battery voltage. This entry covers hardware revision 5.0, which uses a different payload; hardware 4.0 is covered by the SSM40 entry."
 
 [[device.firmware]]
 version = "1.0"
