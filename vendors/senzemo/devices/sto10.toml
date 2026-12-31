@@ -1,7 +1,7 @@
 [device]
 id = "a092f43f-54a4-41ac-9ab4-5024f363b4f5"
 name = "STO10 - Senstick Temperature Only"
-description = "Single temperature sensor for HACCP and cold-chain monitoring, reporting temperature and battery level."
+description = "Single temperature sensor for HACCP and cold-chain monitoring, reporting temperature and battery level. Select firmware 1.0 for units running 1.x or 2.x and firmware 3.0 for units running 3.x: the payloads differ."
 
 [[device.firmware]]
 version = "1.0"
@@ -13,6 +13,16 @@ profiles = [
 ]
 codec = "sto10.js"
 
+[[device.firmware]]
+version = "3.0"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "sto10-fw3.js"
+
 [device.metadata]
-product_url = "https://senzemo.com/product/temperature-only-sensor/"
+product_url = "https://senzemo.com/products/temperature-only-sensor/"
 documentation_url = "https://senzemo.com/documents/"

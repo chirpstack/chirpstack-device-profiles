@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Real device uplink (data packet, dry probe)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        0,
+        79,
+        13,
+        178
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "BatteryVoltage": 3506,
+        "SensorVoltage": 79,
+        "SoilMoisture": 1,
+        "VWC": 0
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        2,
+        50,
+        10
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 2,
+        "HW": 5,
+        "FW": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (debug firmware, fPort 4)",
+    "input": {
+      "fPort": 4,
+      "bytes": [
+        0,
+        98,
+        14,
+        16
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "BatteryVoltage": 3600,
+        "SensorVoltage": 98,
+        "SoilMoisture": 2,
+        "VWC": 0
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet, saturated probe",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        11,
+        56,
+        13,
+        178
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 0,
+        "BatteryVoltage": 3506,
+        "SensorVoltage": 2872,
+        "SoilMoisture": 100,
+        "VWC": 45
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with status (5 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        1,
+        6,
+        187,
+        14,
+        29
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1,
+        "BatteryVoltage": 3613,
+        "SensorVoltage": 1723,
+        "SoilMoisture": 59,
+        "VWC": 18
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Alarm packet",
+    "input": {
+      "fPort": 1,
+      "bytes": [
+        1
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": 1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Shall not pass - unsupported fPort is rejected",
+    "input": {
+      "fPort": 99,
+      "bytes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  }
+]

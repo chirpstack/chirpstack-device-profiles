@@ -6,13 +6,19 @@ ouis = []
 devices = [
     "kou20.toml",
     "sam20.toml",
+    "slw10.toml",
     "smc30.toml",
     "smc33.toml",
     "smc40.toml",
     "spu30.toml",
+    "spu30b.toml",
+    "srm10.toml",
+    "srm10-hw2.toml",
     "ssm40.toml",
+    "ssm40-hw5.toml",
     "stb10.toml",
     "sto10.toml",
+    "stp40.toml",
 ]
 
 [vendor.metadata]

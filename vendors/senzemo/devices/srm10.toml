@@ -1,0 +1,18 @@
+[device]
+id = "4a457c50-9ddd-43e3-8b4e-18f2e0dbcdd0"
+name = "SRM10 - Senstick Rain Meter"
+description = "Tipping-bucket rain gauge (0.2 mm per tip) reporting interval, event and total rainfall. This entry covers hardware revision 1.0 (reported as 4.0 by older firmware); units that report hardware 2.0 are covered by the SRM10 HW 2.0 entry."
+
+[[device.firmware]]
+version = "1.0"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "srm10.js"
+
+[device.metadata]
+product_url = "https://senzemo.com/products/rain-meter/"
+documentation_url = "https://senzemo.com/documents/"

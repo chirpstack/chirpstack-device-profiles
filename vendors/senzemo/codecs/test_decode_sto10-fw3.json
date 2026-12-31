@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Real device uplink (data packet, fPort 2, 4 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        9,
+        90,
+        6,
+        217
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "OK",
+        "Temperature": 23.94,
+        "BatteryLevel": 1753
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet, firmware 3.0)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        9,
+        10,
+        30
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "OK",
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 9,
+        "HW": 1,
+        "FW": 3
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (config packet, firmware 3.1)",
+    "input": {
+      "fPort": 3,
+      "bytes": [
+        0,
+        15,
+        0,
+        24,
+        128,
+        4,
+        9,
+        10,
+        31
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "OK",
+        "SendPeriod": 15,
+        "MoveThr": 0,
+        "PacketConfirm": 24,
+        "DataRate": 0,
+        "ADRon": true,
+        "FamilyId": 4,
+        "ProductId": 9,
+        "HW": 1,
+        "FW": 3.1
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Real device uplink (debug firmware, fPort 4)",
+    "input": {
+      "fPort": 4,
+      "bytes": [
+        9,
+        69,
+        5,
+        158
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "OK",
+        "Temperature": 23.73,
+        "BatteryLevel": 1438
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with status and negative temperature (5 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        5,
+        253,
+        243,
+        6,
+        64
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "Movement Detected Packet, Accelerometer Failure",
+        "Temperature": -5.25,
+        "BatteryLevel": 1600
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with retransmitted record (12 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        9,
+        90,
+        6,
+        217,
+        0,
+        18,
+        52,
+        0,
+        255,
+        156,
+        6,
+        64
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "OK",
+        "Temperature": 23.94,
+        "BatteryLevel": 1753,
+        "Logging": {
+          "FCnt": 4660,
+          "Status": "OK",
+          "Temperature": -1,
+          "BatteryLevel": 1600
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Data packet with status and retransmitted record (13 bytes)",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        1,
+        9,
+        90,
+        6,
+        217,
+        1,
+        35,
+        69,
+        2,
+        8,
+        152,
+        6,
+        63
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "Movement Detected Packet",
+        "Temperature": 23.94,
+        "BatteryLevel": 1753,
+        "Logging": {
+          "FCnt": 74565,
+          "Status": "Movement Detected Confirmed",
+          "Temperature": 22,
+          "BatteryLevel": 1599
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Alarm packet",
+    "input": {
+      "fPort": 1,
+      "bytes": [
+        1
+      ]
+    },
+    "expected": {
+      "data": {
+        "Status": "Movement Detected Packet"
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  {
+    "name": "Firmware 1.x/2.x data packet (3 bytes) is rejected",
+    "input": {
+      "fPort": 2,
+      "bytes": [
+        9,
+        135,
+        247
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  },
+  {
+    "name": "Shall not pass - unsupported fPort is rejected",
+    "input": {
+      "fPort": 99,
+      "bytes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": {
+      "data": {},
+      "warnings": [],
+      "errors": [
+        "Unsupported FPort or packet length"
+      ]
+    }
+  }
+]
