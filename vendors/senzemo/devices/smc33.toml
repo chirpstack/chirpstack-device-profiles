@@ -14,5 +14,5 @@ profiles = [
 codec = "smc33.js"
 
 [device.metadata]
-product_url = "https://senzemo.com/product/indoor-microclimate-sensor/"
+product_url = "https://senzemo.com/products/indoor-microclimate-sensor/"
 documentation_url = "https://senzemo.com/documents/"

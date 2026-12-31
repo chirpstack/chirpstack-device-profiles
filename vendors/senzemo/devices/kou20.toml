@@ -14,5 +14,5 @@ profiles = [
 codec = "kou20.js"
 
 [device.metadata]
-product_url = "https://senzemo.com/product/compost-temperature-sensor/"
+product_url = "https://senzemo.com/products/compost-temperature-sensor/"
 documentation_url = "https://senzemo.com/documents/"

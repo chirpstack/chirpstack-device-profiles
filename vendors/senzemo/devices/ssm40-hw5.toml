@@ -1,0 +1,18 @@
+[device]
+id = "abb26ca5-19da-4a2c-802c-cfd6139393aa"
+name = "SSM40 HW 5.0 - Senstick Soil Moisture"
+description = "Soil moisture sensor reporting sensor voltage and battery voltage in mV. This entry covers hardware revision 5.0, which uses a different payload; hardware 4.0 is covered by the SSM40 entry."
+
+[[device.firmware]]
+version = "1.0"
+profiles = [
+    "EU868-1_0_3.toml",
+    "US915-1_0_3.toml",
+    "AU915-1_0_3.toml",
+    "AS923-1_0_3.toml",
+]
+codec = "ssm40-hw5.js"
+
+[device.metadata]
+product_url = "https://senzemo.com/products/soil-moisture-sensor/"
+documentation_url = "https://senzemo.com/documents/"

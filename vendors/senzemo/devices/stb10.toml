@@ -14,5 +14,5 @@ profiles = [
 codec = "stb10.js"
 
 [device.metadata]
-product_url = "https://senzemo.com/product/temperature-buffer-sensor/"
+product_url = "https://senzemo.com/products/temperature-buffer-sensor/"
 documentation_url = "https://senzemo.com/documents/"
